@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { OrderController } from './order.controller';
 import { OrderService } from './order.service';
-import { OrderRepository } from './order.repository';
+import { OrderRepository } from './order.repo';
 import { BullModule } from '@nestjs/bullmq';
 import { payment_queue } from 'src/shared/constants/constant';
 import { OrderProducer } from './order.producer';
@@ -15,4 +15,4 @@ import { OrderProducer } from './order.producer';
   controllers: [OrderController],
   providers: [OrderService, OrderRepository, OrderProducer],
 })
-export class OrderModule {}
+export class OrderModule { }

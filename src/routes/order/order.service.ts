@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { OrderRepository } from './order.repository';
+import { OrderRepository } from './order.repo';
 import {
   CreateOrderBodyType,
   UpdateOrderStatusBodyType,
@@ -17,7 +17,7 @@ export class OrderService {
   constructor(
     private readonly orderRepo: OrderRepository,
     private readonly orderProducer: OrderProducer,
-  ) {}
+  ) { }
 
   // ==================== GET /orders ====================
 
@@ -209,7 +209,7 @@ export class OrderService {
             const sku = item.sku;
             const product = sku.product;
             await tx.$queryRaw<
-              { id: number; stock: number }[]
+              { stock: number }[]
             >`SELECT stock FROM "SKU" WHERE id = ${sku.id} FOR UPDATE`;
             // 8b-i. Re-validate stock inside tx to prevent overselling
             //       in concurrent checkout races (two users buying last unit).
